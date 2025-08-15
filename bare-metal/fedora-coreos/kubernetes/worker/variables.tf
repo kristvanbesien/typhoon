@@ -103,3 +103,15 @@ The 1st IP will be reserved for kube_apiserver, the 10th IP will be reserved for
 EOD
   default     = "10.3.0.0/16"
 }
+
+# advanced
+
+variable "os_arch" {
+  type        = string
+  description = "Node architecture (x86_64 or aarch64) for Worker"
+  default     = "x86_64"
+  validation {
+    condition     = contains(["x86_64", "aarch64"], var.os_arch)
+    error_message = "The worker arch must be x85_64 or aarch64."
+  }
+}

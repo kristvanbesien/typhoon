@@ -129,6 +129,26 @@ variable "kernel_args" {
 
 # advanced
 
+variable "worker_arch" {
+  type        = string
+  description = "Node architecture (x86_64 or aarch64) for Worker"
+  default     = "x86_64"
+  validation {
+    condition     = contains(["x86_64", "aarch64"], var.worker_arch)
+    error_message = "The worker arch must be x85_64 or aarch64."
+  }
+}
+
+variable "controller_arch" {
+  type        = string
+  description = "Node architecture (x86_64 or aarch64) for Controller"
+  default     = "x86_64"
+  validation {
+    condition     = contains(["x86_64", "aarch64"], var.controller_arch)
+    error_message = "The controller arch must be x85_64 or aarch64."
+  }
+}
+
 variable "components" {
   description = "Configure pre-installed cluster components"
   # Component configs are passed through to terraform-render-bootstrap,
